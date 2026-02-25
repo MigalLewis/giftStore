@@ -1,0 +1,29 @@
+<div class="container py-3">
+  <div class="d-flex align-items-center justify-content-between mb-2">
+    <h5 class="mb-0">Admin: Upload Excel</h5>
+    <button class="btn btn-outline-secondary btn-sm" (click)="logout()">Logout</button>
+  </div>
+
+  <div class="card rounded-4 border">
+    <div class="card-body">
+      <p class="text-muted mb-3" style="font-size:13px;">
+        Excel must contain sheets: <b>perfumes</b>, <b>extras</b>, <b>readyMadeGifts</b>.
+      </p>
+
+      <label class="mb-2">Upload Excel</label>
+      <input type="file" class="form-control" accept=".xlsx,.xls" (change)="onFilePicked($event)" [disabled]="loading()">
+
+      <div class="mt-3" *ngIf="loading()">
+        <div class="spinner-border spinner-border-sm me-2"></div>
+        Importing…
+      </div>
+
+      <div class="alert alert-success mt-3" *ngIf="result()">{{ result() }}</div>
+      <div class="alert alert-danger mt-3" *ngIf="error()">{{ error() }}</div>
+
+      <div class="mt-3">
+        <a routerLink="/" class="btn btn-link p-0">Back to shop</a>
+      </div>
+    </div>
+  </div>
+</div>

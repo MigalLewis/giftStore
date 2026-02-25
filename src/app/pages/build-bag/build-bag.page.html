@@ -1,0 +1,96 @@
+<div class="container py-3" *ngIf="(vm$ | async) as vm">
+  <div class="d-flex align-items-center justify-content-between mb-2">
+    <h5 class="mb-0">Build Your Bag</h5>
+    <a routerLink="/ready" class="btn btn-outline-dark btn-sm">Ready</a>
+  </div>
+
+  <form class="vstack gap-3" [formGroup]="form">
+    <div>
+      <label>Bag size <span>*</span></label>
+      <div class="select-wrap">
+        <select class="form-control" formControlName="bagSize">
+          <option value="SMALL">Small</option>
+          <option value="MEDIUM">Medium</option>
+          <option value="LARGE">Large</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label>Choose perfume <span>*</span></label>
+      <div class="select-wrap">
+        <select class="form-control" formControlName="perfumeId">
+          <option value="" disabled>Select perfume…</option>
+          <option *ngFor="let p of vm.perfumes" [value]="p.id">{{ p.name }} ({{ p.sizeMl }}ml) — R{{ p.price }}</option>
+        </select>
+      </div>
+      <div class="text-danger mt-1" style="font-size:12px;" *ngIf="form.controls.perfumeId.touched && form.controls.perfumeId.invalid">
+        Please select a perfume
+      </div>
+    </div>
+
+    <div class="card rounded-4 border">
+      <div class="card-body">
+        <div class="fw-semibold mb-2">Extras</div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button"
+            class="btn btn-sm"
+            [class.btn-brand]="(form.value.extras ?? []).includes(e.id)"
+            [class.btn-outline-secondary]="!(form.value.extras ?? []).includes(e.id)"
+            *ngFor="let e of vm.extras"
+            (click)="form.patchValue({extras: toggleExtra(form.value.extras, e.id)})">
+            {{ e.name }} <span class="ms-1">(+R{{ e.price }})</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card rounded-4 border">
+      <div class="card-body">
+        <div class="fw-semibold mb-2">Personalization (vinyl)</div>
+
+        <div class="mb-2">
+          <label>Name on bag</label>
+          <input type="text" formControlName="vinylName" placeholder="e.g. Jessica">
+        </div>
+
+        <div class="mb-2">
+          <label>Short message</label>
+          <input type="text" formControlName="vinylMsg" placeholder="e.g. Happy Birthday">
+        </div>
+
+        <div>
+          <label>Vinyl color</label>
+          <div class="select-wrap">
+            <select class="form-control" formControlName="vinylColor">
+              <option value="GOLD">Gold</option>
+              <option value="WHITE">White</option>
+              <option value="BLACK">Black</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="text-muted mt-2" style="font-size:12px;">
+          Personalization adds +R15 (only if name/message is filled).
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <label>Notes (optional)</label>
+      <textarea rows="3" formControlName="notes" placeholder="e.g. Pink theme, add petals…"></textarea>
+    </div>
+  </form>
+
+  <div class="sticky-bottom-bar mt-3">
+    <div class="container py-3">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <div class="text-muted" style="font-size:12px;">Total</div>
+          <div class="fw-bold fs-5">R{{ vm.price }}</div>
+        </div>
+        <button class="btn btn-brand btn-lg" (click)="addToCart(vm)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>

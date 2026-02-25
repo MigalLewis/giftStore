@@ -1,0 +1,40 @@
+<div class="container py-3" [formGroup]="form">
+  <div class="d-flex align-items-center justify-content-between mb-2">
+    <h5 class="mb-0">Checkout</h5>
+    <a routerLink="/cart" class="btn btn-outline-secondary btn-sm">Back</a>
+  </div>
+
+  <div class="card rounded-4 border">
+    <div class="card-body">
+      <div class="mb-2">
+        <label>Your name <span>*</span></label>
+        <input type="text" formControlName="customerName" placeholder="e.g. Lerato">
+      </div>
+
+      <div class="mb-2">
+        <label>Phone number <span>*</span></label>
+        <input type="tel" formControlName="phone" placeholder="e.g. 082 123 4567">
+      </div>
+
+      <div class="mb-2">
+        <label>Delivery address (optional)</label>
+        <textarea rows="3" formControlName="address" placeholder="Street, suburb…"></textarea>
+      </div>
+
+      <div class="mb-2">
+        <label>Notes (optional)</label>
+        <textarea rows="3" formControlName="notes" placeholder="Any extra instructions…"></textarea>
+      </div>
+
+      <div class="d-grid">
+        <button class="btn btn-brand btn-lg" (click)="sendWhatsApp()">
+          Send Order on WhatsApp
+        </button>
+      </div>
+
+      <div class="text-muted mt-2" style="font-size:12px;">
+        This will open WhatsApp with your order message ready to send.
+      </div>
+    </div>
+  </div>
+</div>
