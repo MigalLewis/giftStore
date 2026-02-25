@@ -17,7 +17,7 @@
                 <span class="badge bg-light text-dark border me-2" *ngIf="it.perfume">{{ it.perfume.name }} ({{ it.perfume.sizeMl }}ml)</span>
               </div>
               <div class="text-muted mt-2" style="font-size:13px;" *ngIf="it.giftExtras.length">
-                Extras: {{ it.giftExtras.map(e => e.name).join(', ') }}
+                Extras: {{ getExtras(it) }}
               </div>
             </div>
 

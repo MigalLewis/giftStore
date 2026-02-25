@@ -54,4 +54,8 @@ export class ReadyShelfPageComponent {
       price
     }, 1);
   }
+
+  getExtras(item: any) {
+    return item.giftExtras.map((e:any) => e.name).join(', ');
+  }
 }
